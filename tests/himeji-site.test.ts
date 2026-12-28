@@ -70,7 +70,7 @@ test('メニューの画面はすべてあり、API を呼ばず、外部へ送�
 
 test('札幌市版の文章や出典が残っていない（もとの版の説明とリンクは除く）', () => {
   for (const f of code) {
-    const rest = readFileSync(f, 'utf8').replace(/\/\*[\s\S]*?\*\/|^\s*\/\/.*$/gm, '').replace(/札幌市版|札幌市予算ビュー|SAPPORO_URL|waqwaq-lab\/sapporo-yosan-view|開いたときは札幌市が/g, '');
+    const rest = readFileSync(f, 'utf8').replace(/\/\*[\s\S]*?\*\/|^\s*\/\/.*$/gm, '').replace(/札幌市版|札幌市予算ビュー|SAPPORO_URL|waqwaq-lab\/sapporo-yosan-view|はじめは札幌市が出る|姫路市ではなく札幌市の数字です|「北海道」「札幌市」と書かれた|「札幌市」を「姫路市」に変える/g, '');
     assert.doesNotMatch(rest, /札幌|sapporo|出資団体|特定随意契約/i, f);
   }
 });
@@ -90,4 +90,10 @@ test('奨学・学術振興の事業名に入った個人名を伏せてある',
   for (const names of [rows, settled]) for (const n of names) if (/^..(奨学金|学術振興助成事業費)$/.test(n)) assert.ok(n.startsWith('一般'), '伏せていない名前がある');
   assert.equal(rows.filter(n => n.startsWith('（個人名')).length, 12);
   assert.equal(settled.filter(n => n.startsWith('（個人名')).length, 3);
+});
+
+test('デジタル庁へは、姫路市の選び方の案内を通ってだけ進む', () => {
+  for (const f of code) if (!/navigation\/pages\.ts$/.test(f.replaceAll('\\', '/'))) assert.doesNotMatch(readFileSync(f, 'utf8'), /digital\.go\.jp/, f);
+  const guide = readFileSync('app/digital-agency/page.tsx', 'utf8');
+  for (const word of ['札幌市の数字', '兵庫県', '姫路市', 'DIGITAL_AGENCY_URL']) assert.ok(guide.includes(word), word);
 });
