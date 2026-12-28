@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { ArrowRight, Building2, ChartColumn, ClipboardList, Landmark, Lightbulb, PiggyBank, ScatterChart, Sparkles, Waypoints, Workflow, type LucideIcon } from 'lucide-react';
+import { ArrowRight, Building2, ClipboardList, Landmark, Lightbulb, PiggyBank, ScatterChart, Sparkles, Waypoints, Workflow, type LucideIcon } from 'lucide-react';
 import { AppHeader } from '@/components/navigation/AppHeader';
 import { LegalLinks } from '@/components/legal/LegalLinks';
 import { PRIMARY_PAGES, SECONDARY_PAGES } from '@/components/navigation/pages';
@@ -16,7 +16,6 @@ const PAGE_ICONS: Partial<Record<string, LucideIcon>> = {
   '/analyze': Sparkles,
   '/affiliates': Landmark,
   '/issues': Lightbulb,
-  '/digital-agency': ChartColumn,
 };
 
 const GROUPS = [
