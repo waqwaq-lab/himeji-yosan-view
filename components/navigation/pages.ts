@@ -16,6 +16,7 @@ export const PAGES = [
   { href: '/funds', label: '基金', navLabel: '基金', prototype: false, description: '市の基金の残高と、1年間に増えた額・減った額を見る', primary: true, secondary: false },
   { href: '/analyze', label: '自分で分析する', navLabel: '自分で分析する', prototype: false, description: '市のデータをダウンロードし、ふだん使っているAIに渡して分析する', primary: true, secondary: false },
   { href: '/affiliates', label: '外郭団体への委託料・補助金', navLabel: '外郭団体', prototype: false, description: '市の8つの外郭団体への委託料・補助金と、団体の収支を、2023〜2025年度で見る', primary: false, secondary: true },
+  { href: '/digital-agency', label: 'デジタル庁の画面で姫路市の決算を見る', navLabel: 'デジタル庁', prototype: false, description: 'デジタル庁のダッシュボードで、姫路市の決算をほかの市と比べる。はじめは札幌市が出るので、姫路市の選び方を案内する', primary: true, secondary: false },
 ] as const satisfies readonly NavPage[];
 
 export type NavPageHref = (typeof PAGES)[number]['href'];
@@ -26,13 +27,8 @@ export const PRIMARY_PAGES = PAGES.filter(p => p.primary);
 /** 補助ビュー。主要ナビには出さず、メニューの「補助ビュー」とトップの一覧に出す */
 export const SECONDARY_PAGES: readonly (NavPage & { href: NavPageHref })[] = PAGES.filter(p => p.secondary);
 
-/**
- * 外部のサイトへのリンク。主要ナビの右端とメニューの「外部サイト」に出し、新しいタブで開く（札幌市版で追加）。
- * デジタル庁のダッシュボードは画面で市町村を選ぶ作りで、開いたときは札幌市が選ばれているため、姫路市を選び直す必要がある（2026-12-26 に札幌市版で確認）。
- */
-export const EXTERNAL_LINKS = [
-  { href: 'https://www.digital.go.jp/resources/japandashboard/municipal-finance#guidance2.1', label: 'デジタル庁', navLabel: 'デジタル庁', description: 'デジタル庁の「地方財政（市町村ごと）に関するダッシュボード」。画面で兵庫県姫路市を選ぶと、市の決算が見られる（外部サイトを新しいタブで開く）' },
-] as const;
+/** デジタル庁のダッシュボード。必ず札幌市で開き、住所で市を指定できないため、メニューからは姫路市の選び方の案内（/digital-agency）につなぐ */
+export const DIGITAL_AGENCY_URL = 'https://www.digital.go.jp/resources/japandashboard/municipal-finance#guidance2.1';
 
 /** ヘッダー・トップページで使う製品名（正典は app/lib/product.ts。既存の import 先として再 export） */
 export { PRODUCT_NAME, UNOFFICIAL_LABEL } from '@/app/lib/product';

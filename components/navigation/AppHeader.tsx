@@ -4,10 +4,10 @@ import Link from 'next/link';
 import { createContext, useContext, useId, useLayoutEffect, useMemo, useRef, useState, type Dispatch, type ReactNode, type SetStateAction } from 'react';
 import { createPortal } from 'react-dom';
 import { usePathname } from 'next/navigation';
-import { ExternalLink, Landmark } from 'lucide-react';
+import { Landmark } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { PageNavMenu } from './PageNavMenu';
-import { EXTERNAL_LINKS, PAGES, PRIMARY_PAGES, PRODUCT_NAME, UNOFFICIAL_LABEL, type NavPageHref } from './pages';
+import { PAGES, PRIMARY_PAGES, PRODUCT_NAME, UNOFFICIAL_LABEL, type NavPageHref } from './pages';
 
 type HeaderConfig = { owner: string; position: 'static' | 'fixed'; hasControls: boolean; className?: string };
 const DEFAULT_CONFIG: HeaderConfig = { owner: '', position: 'static', hasControls: false };
@@ -101,8 +101,8 @@ export function AppHeader({
   </>;
 }
 
-/** 主要ナビの項目。右端に外部サイトへのリンクを足す（札幌市版で追加） */
-const NAV_ITEMS = [...PRIMARY_PAGES, ...EXTERNAL_LINKS];
+/** 主要ナビの項目 */
+const NAV_ITEMS = PRIMARY_PAGES;
 
 /** 主要ナビのホバーカードの幅（px） */
 const HINT_WIDTH = 280;
@@ -180,12 +180,10 @@ function HeaderFrame({ current, config, slotRef }: {
           {NAV_ITEMS.map((item, index) => {
             const isCurrent = item.href === current;
             const fits = index < fitCount;
-            const external = item.href.startsWith('https://');
             return (
               <Link
                 key={item.href}
                 href={item.href}
-                {...(external && { target: '_blank', rel: 'noopener noreferrer' })}
                 aria-current={isCurrent ? 'page' : undefined}
                 aria-hidden={fits ? undefined : true}
                 tabIndex={fits ? undefined : -1}
@@ -203,7 +201,6 @@ function HeaderFrame({ current, config, slotRef }: {
                 )}
               >
                 {item.navLabel}
-                {external && <ExternalLink aria-label="（外部サイト）" className="ml-1 inline size-3 align-[-1px]" />}
               </Link>
             );
           })}
