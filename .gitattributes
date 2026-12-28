@@ -9,6 +9,9 @@
 # 外部から取得した元データはバイト単位で保存する（テストが SHA-256 で元データとの一致を確かめる）
 tests/fixtures/** -text
 
+# 配る CSV は、作ったときの改行（CRLF。表計算ソフト向け）のまま送る。変えると照合が合わなくなる
+*.csv -text
+
 *.gz binary
 *.png binary
 *.jpg binary
