@@ -7,7 +7,7 @@ import { useDialogFocus } from '@/client/hooks/useDialogFocus';
 import { useMediaQuery } from '@/client/hooks/useMediaQuery';
 import { DetailNav, DetailSection, useDetailNav } from '@/client/components/quality/project-detail/DetailSection';
 import type { CityPolicy } from '@/types/city-pages';
-import { EVALUATION_PDF, GRADE_LABELS, feelingOf, isWithinError, signedPoints } from '@/app/lib/city-policies';
+import { EVALUATION_PDF, feelingOf, isWithinError, signedPoints } from '@/app/lib/city-policies';
 import { GradeBadge } from './GradeBadge';
 
 const NAV = [
@@ -54,10 +54,6 @@ export function PolicyDialog({ item, position, onClose, onPrev, onNext }: {
               <ul className="m-0 list-none space-y-3 p-0 text-sm">{item.questions.map(q => <li key={q.no}><div className="flex justify-between gap-3"><span>{q.text}</span><span className="shrink-0 tabular-nums"><b>{q.current.toFixed(1)}%</b><span className="ml-1 text-xs text-mirai-text-muted">前回{q.previous.toFixed(1)}%{isWithinError(q) && '・違いは誤差の範囲'}</span></span></div>
                 <div aria-hidden className="mt-1 h-2 rounded-full bg-mirai-surface"><span className="block h-full rounded-full bg-primary" style={{ width: `${q.current}%` }} /></div></li>)}</ul>
               <p className="mt-3 text-xs leading-relaxed text-mirai-text-muted">前回は2023年2月、今回は2026年2月の調査です。「誤差の範囲」は、答える人が変わっただけでも起こりうる違いです（このサイトの計算による目安）。</p>
-              <div className="mt-4 rounded-xl bg-mirai-surface px-3 py-2.5 text-xs leading-relaxed text-mirai-text-secondary">
-                <p className="flex flex-wrap items-center gap-2"><GradeBadge grade={item.surveyGrade} label="市のアンケートの評価" /><span>{GRADE_LABELS[item.surveyGrade]}</span></p>
-                <p className="mt-1.5">市が、<strong>前回からの伸びだけ</strong>で付けた評価です。実感の高さや、満足度の評価ではありません。今回の割合が前回の115%以上なら5点、105%以上なら4点、95%以上なら3点、85%以上なら2点、それ未満なら1点とし、質問の平均でS〜Dを決めています（<a href={`${EVALUATION_PDF}#page=5`} target="_blank" rel="noopener noreferrer" className="text-primary-accent underline underline-offset-2">市の資料 PDF 5ページ ↗</a>）。</p>
-              </div>
             </DetailSection>
             <DetailSection id="pd-kpi" title={`成果指標（${item.kpis.length}）`}>
               <div className="overflow-x-auto"><table className="w-full min-w-[34rem] text-left text-xs lg:text-sm">

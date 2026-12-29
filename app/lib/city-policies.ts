@@ -35,7 +35,7 @@ export const POLICY_SORTS = {
   id: '総合計画の順', name: '政策名', feeling: '市民の実感', change: '実感の前回からの増減', kpi: '成果指標の評価', kpis: '成果指標の数', field: '分野',
 } as const;
 export type PolicySort = keyof typeof POLICY_SORTS;
-// 市の「アンケートの評価」（S〜D）は、前回からの伸びだけで決まり、実感の高さと取り違えやすいため、一覧では使わず詳細の窓にだけ出す
+// 市の「アンケートの評価」（S〜D）は、前回からの伸びだけで決まり、実感の高さと取り違えやすいため、画面に出さない
 
 export interface PolicyFilter { q: string; fields: string[]; kpi: Grade | ''; sort: PolicySort; desc: boolean; policy: number | null }
 export const POLICY_FILTER_DEFAULT: PolicyFilter = { q: '', fields: [], kpi: '', sort: 'id', desc: false, policy: null };

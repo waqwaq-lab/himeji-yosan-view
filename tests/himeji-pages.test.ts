@@ -106,3 +106,7 @@ test('前回との違いが誤差の範囲を超えるのは、50問のうち22�
   assert.equal(feelingOf(policies.find(p => p.name.includes('子育て'))!).withinError, false);
   assert.equal(feelingOf(policies.find(p => p.name.includes('上下水道'))!).withinError, true);
 });
+
+test('市のアンケートの評価（前回からの伸びだけで決まるS〜D）は、画面に出さない', () => {
+  for (const f of ['client/components/city/PolicyDialog.tsx', 'app/quality/page.tsx', 'app/project-bubble/PolicyView.tsx']) assert.doesNotMatch(readFileSync(f, 'utf8'), /surveyGrade|市のアンケートの評価/, f);
+});

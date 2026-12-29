@@ -2,7 +2,7 @@
 
 /**
  * 26政策の図（バブル図の2つめ）。2026-12-28 姫路市版で作り直し: 総合計画の 26 政策を、市民の実感（横）と前回からの増減（縦）に置く。色は成果指標の評価。
- * 市の「アンケートの評価」は、縦の伸びだけで決まり実感の高さと取り違えやすいため、色分けに使わず、評価一覧の詳細窓にだけ出す。
+ * 市の「アンケートの評価」は、縦の伸びだけで決まり実感の高さと取り違えやすいため、画面に出さない。
  * 札幌市版は 665 件の事業評価調書を並べていたが、姫路市には事業ごとの調書が無い。
  */
 import { type ReactNode, useMemo, useState } from 'react';
@@ -67,7 +67,7 @@ export default function PolicyView({ viewSwitch }: { viewSwitch: ReactNode }) {
         <p className="mt-1 text-mirai-text-secondary">実感 {selected.current.toFixed(1)}%（前回から{signed(selected.change)}ポイント{selected.withinError && '・誤差の範囲'}）</p>
         <p className="mt-2"><GradeBadge grade={selected.p.kpiGrade} label="成果指標" /></p>
         <ul className="mt-2 list-disc pl-5">{selected.p.questions.map(q => <li key={q.no}>{q.text}：{q.current.toFixed(1)}%（前回{q.previous.toFixed(1)}%）</li>)}</ul>
-        <Link href={`/quality?policy=${selected.p.id}`} className="mt-2 inline-block font-bold text-primary-accent underline underline-offset-4">成果指標と、市のアンケートの評価を見る</Link>
+        <Link href={`/quality?policy=${selected.p.id}`} className="mt-2 inline-block font-bold text-primary-accent underline underline-offset-4">質問と成果指標をくわしく見る</Link>
       </section> : data && <p className="text-sm text-mirai-text-secondary">丸を押すと、質問ごとの割合と、成果指標の評価が出ます。</p>}</div>
     </main>
   </div>;

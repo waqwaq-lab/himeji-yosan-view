@@ -3,7 +3,7 @@
 /**
  * 評価一覧。2026-12-28 姫路市版: 市の全事業にわたる評価の資料が見つからないため（教育委員会の76事業だけ個票がある）、
  * 総合計画の 26 政策について、市民の実感（アンケートの割合）と成果指標の評価を並べる。S〜D は市の評価で、このサイトの点数ではない。
- * アンケートの S〜D は、前回からの伸びだけで決まり実感の高さと取り違えやすいため、詳細窓にだけ出す。
+ * アンケートの S〜D は、前回からの伸びだけで決まり実感の高さと取り違えやすいため、画面に出さない（2026-12-29）。
  * 見せ方は本家（政府予算ビュー）と同じ並び（見出し → 分布の棒と絞り込み → 並べ替えできる表 → 詳細窓）にした。
  */
 import { useEffect, useMemo, useState } from 'react';
@@ -180,7 +180,7 @@ function QualityHelp() {
     <ul className="m-0 list-disc space-y-1 pl-4 text-mirai-text-subtle">
       <li>「実感」は、市民アンケートで「思う」「やや思う」と答えた割合を、政策にかかわる質問で、このサイトが平均したものです。希望や行動を聞いた3問は平均に入れていません。</li>
       <li>アンケートは、無作為に選んだ3,000人に送り、前回は{SURVEY_ANSWERS.previous.toLocaleString()}人、今回は{SURVEY_ANSWERS.current.toLocaleString()}人が答えました。この人数では、およそ3.5ポイントまでの違いは、答える人が変わっただけでも起こりえます。どの質問の違いもその範囲の政策には「誤差の範囲」と書きました（このサイトの計算による目安です）。</li>
-      <li>市はアンケートにもS〜Dの評価を付けていますが、前回からの伸びだけで決まるため、実感の高さと取り違えやすく、この一覧には出していません。詳細の窓で、決め方と一緒に見られます。</li>
+      <li>市はアンケートにもS〜Dの評価を付けていますが、前回からの伸びだけで決まるため、実感の高さと取り違えやすく、このサイトには出していません。</li>
       <li>出典：{SURVEY_SOURCES.map((s, i) => <span key={s.url}>{i > 0 && '、'}<a href={s.url} target="_blank" rel="noopener noreferrer" className="text-primary-accent underline underline-offset-2">{s.title} ↗</a></span>)}</li>
     </ul>
     <h2 className="mb-2 mt-4 text-[13px] font-bold">使い方</h2>
