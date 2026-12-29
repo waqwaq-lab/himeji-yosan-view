@@ -454,8 +454,8 @@ export function UnifiedSankeyChart({
       return { label: `${base}_${budgetYear}`, measure };
     }
     if (column === 'program-spending') return { label: `${base}_${budgetYear}`, measure: '支出額' };
-    if (column === 'recipient') return { label: `${base}_${affiliateYear}`, measure: '決算・左の予算の内訳ではない' };
-    if (column === 'award') return { label: `${base}_${budgetYear}${budgetYear === 2026 ? '（途中）' : ''}`, measure: '工事などの入札・税抜き・予算の内訳ではない' };
+    if (column === 'recipient') return { label: `${base}_${affiliateYear}`, measure: '団体の決算・左の額の内訳ではない' };
+    if (column === 'award') return { label: `${base}_${budgetYear}${budgetYear === 2026 ? '（途中）' : ''}`, measure: '工事などの入札・税抜き・左の額の内訳ではない' };
     return { label: `${base}_${budgetYear}`, measure: basisMeasureLabel ?? '当初予算' };
   };
 
@@ -828,7 +828,7 @@ export function UnifiedSankeyChart({
                   )}
                   {selectedDetails.sourceUrl && (
                     <a href={selectedDetails.sourceUrl} target="_blank" rel="noopener noreferrer" className="whitespace-nowrap text-[11px] text-primary underline underline-offset-4 hover:text-primary-accent">
-                      {selectedDetails.city ? `出典（${selectedDetails.city.sourceTitle} ${selectedDetails.city.page}ページ）` : '予算説明書の出典'}
+                      {selectedDetails.city ? `出典（${selectedDetails.city.sourceTitle} ${selectedDetails.city.page}ページ）` : basis === 'settlement' ? '決算の資料の出典' : '予算説明書の出典'}
                     </a>
                   )}
                 </div>
@@ -843,7 +843,7 @@ export function UnifiedSankeyChart({
                 <NodeFacts details={selectedDetails} />
                 {/* 事業（個別）: 事業の内容・当初予算の推移・予算の区分 */}
                 {selectedDetails.city && !selectedDetails.aggregated && (
-                  <CityProgramSection program={selectedDetails.city} year={budgetYear} />
+                  <CityProgramSection program={selectedDetails.city} year={budgetYear} settlement={basis === 'settlement'} />
                 )}
                 {selectedDetails.affiliate && <CityAffiliateSection affiliate={selectedDetails.affiliate} year={affiliateYear} />}
                 {selectedDetails.bidder && <CityAwardSection key={selectedDetails.bidder.name} vendor={selectedDetails.bidder} year={budgetYear} />}
@@ -1031,7 +1031,7 @@ function NodeFacts({ details }: { details: UnifiedViewDetails }) {
         <div className="mt-1 space-y-1 leading-relaxed">
           {details.accountType === 'general' && <p>一般会計は、市税などで市の幅広い事業をまかなう基本の会計です。</p>}
           {details.accountType === 'special' && <p>特別会計は、特定の事業などの収入と支出を一般会計と分けて管理します。</p>}
-          {details.accountType === 'enterprise' && <p>企業会計は、料金などの収入で運営する事業の会計です。歳入は合計額だけで、内訳は未収録です。</p>}
+          {details.accountType === 'enterprise' && <p>企業会計は、料金などの収入で運営する事業の会計です。</p>}
           <details>
             <summary className="cursor-pointer text-primary-accent">歳入・歳出と帯の太さ</summary>
             歳入と歳出が異なる場合も、金額を合わせる補正はしていません。帯の太さは両方を収めるための値です。

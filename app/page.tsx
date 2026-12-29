@@ -47,7 +47,7 @@ export default function Home() {
               <span className="inline-block">姫路市の予算は、</span><span className="inline-block">どこから来て、</span><span className="inline-block">どこへ行くのか。</span>
             </h1>
             <p className="mt-2 text-sm font-medium leading-relaxed text-pretty sm:text-[15px]">
-              姫路市の公開資料から、11の会計と<span className="whitespace-nowrap">1,100以上の事業</span>の当初予算（2023〜2026年度）、26の政策の評価、工事などの入札結果、基金の残高を調べられます。
+              姫路市の公開資料から、11の会計と<span className="whitespace-nowrap">1,100以上の事業</span>の当初予算（2023〜2026年度）と決算（2023〜2025年度）、26の政策の評価、工事などの入札結果、基金の残高を調べられます。
             </p>
           </div>
           <div className="flex shrink-0 flex-col gap-2 sm:flex-row md:w-56 md:flex-col">

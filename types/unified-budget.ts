@@ -291,11 +291,11 @@ export const UNIFIED_BASES_BY_YEAR: Record<number, readonly UnifiedBasis[]> = {
   2026: ['initial', 'supplementary', 'ministry'],
 };
 
-/** 札幌市版: 収録している年度（当初予算のみ）とファイル名 */
+/** 姫路市版: 収録している年度と基準、ファイル名。決算は年度が終わり、市が決算の資料を出したあとに増える（2026-12-29 に2023〜2025年度を追加） */
 export const HIMEJI_BASES_BY_YEAR: Record<number, readonly UnifiedBasis[]> = {
-  2023: ['initial'], 2024: ['initial'], 2025: ['initial'], 2026: ['initial'],
+  2023: ['initial', 'settlement'], 2024: ['initial', 'settlement'], 2025: ['initial', 'settlement'], 2026: ['initial'],
 };
-export const himejiGraphFileName = (budgetYear: number) => `himeji-budget-${budgetYear}-initial-graph.json`;
+export const himejiGraphFileName = (budgetYear: number, basis: UnifiedBasis = 'initial') => `himeji-budget-${budgetYear}-${basis}-graph.json`;
 
 export const unifiedGraphFileName = (budgetYear: number, basis: UnifiedBasis) => `unified-budget-${budgetYear}-${unifiedFileBasis(basis)}-graph.json`;
 

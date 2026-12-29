@@ -3,7 +3,7 @@
 /**
  * 統合ビュー（メニュー名「サンキー図」）。
  *
- * 2026-12-28 姫路市版に改造（札幌市版をもとにした）: 姫路市の当初予算（2023〜2026年度）を 歳入 → 会計 → 款 → 項 → 目 → 事業 で見る。
+ * 2026-12-28 姫路市版に改造（札幌市版をもとにした）: 姫路市の当初予算（2023〜2026年度）と決算（2023〜2025年度、2026-12-29 追加）を 歳入 → 会計 → 款 → 項 → 目 → 事業 で見る。
  * 姫路市の予算書には局ごとの事業の一覧が無いため、札幌市版の「局」の列に「款」を入れた。
  * 事業ごとの支出先・再委託は市が公表していないため、その列は無い。
  * 右端の「外郭団体」は団体の決算に載る委託料・補助金で、予算の帯とはつながず、予算書で分かる款とだけ点線で結ぶ。
@@ -67,9 +67,10 @@ import { resolveSelection } from '@/app/lib/unified-budget/selection';
 
 const AVAILABLE_YEARS = Object.keys(HIMEJI_BASES_BY_YEAR).map(Number).sort((a, b) => b - a);
 const LATEST_YEAR = AVAILABLE_YEARS[0];
-const DEFAULT_BASIS: UnifiedBasis = 'initial';
+/** 本家と同じく、決算がある年度は決算を初めに出す */
+const DEFAULT_BASIS: UnifiedBasis = 'settlement';
 const basesOf = (year: number): readonly UnifiedBasis[] => HIMEJI_BASES_BY_YEAR[year] ?? ['initial'];
-/** 収録しているのは当初予算だけ。ほかの基準を指した URL は当初予算に戻す。 */
+/** 選んだ基準（null は選んでいない）を、その年度にあるものへ直す。無ければ決算、決算も無ければ当初予算。 */
 const coerceBasis = (year: number, basis: UnifiedBasis | null | undefined): UnifiedBasis =>
   basis && basesOf(year).includes(basis) ? basis : basesOf(year).includes(DEFAULT_BASIS) ? DEFAULT_BASIS : 'initial';
 /** 年度の指定がなければ最新の年度。 */
@@ -90,9 +91,9 @@ const cityFilter = (f: UnifiedViewFilter): UnifiedViewFilter => ({
 });
 const filterFromParams = (params: URLSearchParams): UnifiedViewFilter => cityFilter(parseFilter(params));
 
-async function fetchGraph(year: number, signal: AbortSignal): Promise<GraphEntry> {
+async function fetchGraph(year: number, basis: UnifiedBasis, signal: AbortSignal): Promise<GraphEntry> {
   // 前回の閲覧時と同じURLでも、データを直すと中身が変わるため再検証する。
-  const data = await fetch(withBase(`/data/${himejiGraphFileName(year)}`), { signal, cache: 'no-cache' });
+  const data = await fetch(withBase(`/data/${himejiGraphFileName(year, basis)}`), { signal, cache: 'no-cache' });
   if (!data.ok) throw new Error(`${year}年度のデータを取得できませんでした: ${data.status}`);
   return { graph: await data.json() };
 }
@@ -160,7 +161,11 @@ function CenterMessage({ text, error }: { text: string; error?: boolean }) {
 function UnifiedBudgetSankeyContent() {
   const searchParams = useSearchParams();
   const [year, setYear] = useState(() => yearFromParams(searchParams));
-  const [basis, setBasis] = useState(() => coerceBasis(year, searchParams.get('b') as UnifiedBasis | null));
+  /** 利用者が選んだ基準。選ぶ余地のない年度（当初予算だけの2026年度）の URL は、選んだことにしない */
+  const [basis, setBasis] = useState<UnifiedBasis | null>(() => {
+    const b = searchParams.get('b') as UnifiedBasis | null;
+    return b && basesOf(year).length > 1 && basesOf(year).includes(b) ? b : null;
+  });
   const [visibleColumns, setVisibleColumns] = useState<UnifiedColumn[]>(() => columnsFromParams(searchParams));
   const [topN, setTopN] = useState<UnifiedTopN>(() => parsePerColumn(searchParams, 't'));
   const [offset, setOffset] = useState<UnifiedOffset>(() => parsePerColumn(searchParams, 'o'));
@@ -211,11 +216,8 @@ function UnifiedBudgetSankeyContent() {
   // 落札の列を隠しているときは読まない
   const { data: bids, retry: retryBids } = useCityData<CityBidsFile>(awardsWanted ? CONTRACTS_PATH : null);
   const [graphs, setGraphs] = useState<Map<string, GraphEntry>>(new Map());
-  // 年度を変えたとき、その年度に無い基準（2026 の決算など）は当初予算へ戻す
+  // その年度に無い基準（2026 の決算など）は当初予算で出す。選んだ基準は覚えておき、ある年度へ戻ったらまた使う
   const effectiveBasis = coerceBasis(year, basis);
-  useEffect(() => {
-    if (effectiveBasis !== basis) setBasis(effectiveBasis);
-  }, [effectiveBasis, basis]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
@@ -231,7 +233,7 @@ function UnifiedBudgetSankeyContent() {
     const { signal } = controller;
     setLoading(true);
     setError(null);
-    fetchGraph(year, signal)
+    fetchGraph(year, effectiveBasis, signal)
       .then(g => {
         if (!signal.aborted) setGraphs(prev => new Map(prev).set(key, g));
       })
@@ -370,7 +372,7 @@ function UnifiedBudgetSankeyContent() {
 
   const metadata = graph.metadata;
   const notes = metadata.notes ?? [];
-  const summary = `${metadata.budgetYear}年度 当初予算 / 全会計の合計 ${formatBudgetFromYen(metadata.totals.gross)}（会計の間の繰入れなど、重なる分を含む） / データを取り込んだ日：${DATA_IMPORTED_ON}`;
+  const summary = `${metadata.budgetYear}年度 ${metadata.basisLabel} / 全会計の${effectiveBasis === 'settlement' ? '歳出の' : ''}合計 ${formatBudgetFromYen(metadata.totals.gross)}（会計の間の繰入れなど、重なる分を含む） / データを取り込んだ日：${DATA_IMPORTED_ON}`;
 
   const settingsPanel = (placement: 'top-right' | 'top-auto') => (
     <UnifiedSettings

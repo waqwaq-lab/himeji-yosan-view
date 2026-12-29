@@ -9,7 +9,7 @@
 interface NavPage { href: string; label: string; navLabel: string; prototype: boolean; description: string; primary: boolean; secondary: boolean }
 export const PAGES = [
   { href: '/issues', label: '課題と対応', navLabel: '課題と対応', prototype: false, description: '姫路市の財政の問題点と対応案。この画面だけは、作成者の評価と試算を含む', primary: true, secondary: false },
-  { href: '/budget-sankey', label: 'サンキー図', navLabel: 'サンキー図', prototype: false, description: '姫路市の当初予算を、歳入から会計・款・項・事業までひとつながりで追う', primary: true, secondary: false },
+  { href: '/budget-sankey', label: 'サンキー図', navLabel: 'サンキー図', prototype: false, description: '姫路市の当初予算と決算を、歳入から会計・款・項・事業までひとつながりで追う', primary: true, secondary: false },
   { href: '/project-bubble', label: 'バブルチャート', navLabel: 'バブル図', prototype: false, description: '2026年度予算の983事業を、似た言葉どうし近くに並べる。総合計画の26政策を市民の実感で並べた図にも切り替えられる', primary: true, secondary: false },
   { href: '/quality', label: '評価一覧', navLabel: '評価一覧', prototype: false, description: '市が総合計画の26政策に付けた5段階の評価と、171の成果指標の目標・実績を見る', primary: true, secondary: false },
   { href: '/vendors', label: '事業者別', navLabel: '事業者', prototype: false, description: '市の工事と設計などの入札結果1,930件を、落札した事業者ごとに見る', primary: true, secondary: false },

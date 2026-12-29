@@ -15,6 +15,16 @@ export const CITY_SOURCES: ReadonlyArray<{ year: number; title: string; url: str
 ];
 
 type Source = { title: string; url: string };
+const F = 'https://www.city.himeji.lg.jp/shisei/cmsfiles/contents/';
+/** サンキー図の決算（data/himeji/kessan_年度.json と kessan_kigyo.json の title・url と同じ） */
+export const SETTLEMENT_SOURCES: ReadonlyArray<Source & { year: number }> = [
+  { year: 2025, title: '令和7年度 歳入歳出決算附属書類（事項別明細書）', url: `${F}0000032/32787/R8-3_R7sainyusaishutsukessanhuzokushorui.pdf` },
+  { year: 2025, title: '令和7年度 公営企業会計決算書（決算報告書、税込）', url: `${F}0000032/32787/R8-3_R7koueikigyoukaikeikessansho.pdf` },
+  { year: 2024, title: '令和6年度 歳入歳出決算附属書類（事項別明細書）', url: `${F}0000030/30105/R7-3_R6sainyusaishutsukessanhuzokushorui.pdf` },
+  { year: 2024, title: '令和6年度 公営企業会計決算書（決算報告書、税込）', url: `${F}0000030/30105/R7-3_R6koueikigyoukaikeikessansho.pdf` },
+  { year: 2023, title: '令和5年度 歳入歳出決算附属書類（事項別明細書）', url: `${F}0000020/20175/R6-3_R5sainyusaishutsukessanhuzokushorui.pdf` },
+  { year: 2023, title: '令和5年度 公営企業会計決算書（決算報告書、税込）', url: `${F}0000020/20175/R6-3_R5koueikigyoukaikeikessansho.pdf` },
+];
 /** 事業ごとの決算額（サンキー図とバブル図の事業の詳細） */
 export const SETTLEMENT_YEAR = 2025;
 export const SETTLEMENT_SOURCE: Source = { title: '令和7年度 歳入歳出決算附属書類（事項別明細書）', url: 'https://www.city.himeji.lg.jp/shisei/cmsfiles/contents/0000032/32787/R8-3_R7sainyusaishutsukessanhuzokushorui.pdf' };
